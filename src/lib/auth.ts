@@ -9,7 +9,7 @@ if (!mongoUrl) {
 
 const globalForMongo = globalThis as typeof globalThis & {
   _mongoClient?: MongoClient;
-  _mongoClientPromise?: Promise<MongoClient>;
+  _mongoClientPromise?: Promise<MongoClient | null>;
 };
 
 const client =
@@ -17,14 +17,18 @@ const client =
   new MongoClient(mongoUrl, {
     maxPoolSize: 10,
     serverSelectionTimeoutMS: 10000,
+    connectTimeoutMS: 10000,
   });
 
 if (!globalForMongo._mongoClientPromise) {
-  globalForMongo._mongoClientPromise = client.connect();
+  globalForMongo._mongoClientPromise = client.connect().catch((err) => {
+    console.error("MongoDB initial connect failed:", err);
+    globalForMongo._mongoClientPromise = undefined;
+    return null;
+  });
 }
 
 globalForMongo._mongoClient = client;
-globalForMongo._mongoClientPromise = globalForMongo._mongoClientPromise;
 
 const db = client.db("chanel_24");
 
@@ -33,7 +37,7 @@ export const auth = betterAuth({
   trustedOrigins: [
     "http://localhost:3000",
     "https://news-five-rho-41.vercel.app",
-    "https://news-7aib7eoqf-khandoker-fahim1.vercel.app",
+    "https://*.vercel.app",
   ],
   socialProviders: {
     github: {
