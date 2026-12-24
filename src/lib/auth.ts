@@ -16,8 +16,9 @@ const client =
   globalForMongo._mongoClient ??
   new MongoClient(mongoUrl, {
     maxPoolSize: 10,
-    serverSelectionTimeoutMS: 10000,
-    connectTimeoutMS: 10000,
+    serverSelectionTimeoutMS: 15000,
+    connectTimeoutMS: 15000,
+    family: 4,
   });
 
 if (!globalForMongo._mongoClientPromise) {
