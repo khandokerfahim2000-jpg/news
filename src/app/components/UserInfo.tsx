@@ -81,24 +81,30 @@ export default function UserInfo() {
   return (
     <div className="flex items-center justify-end gap-3 text-right">
       <div className="flex items-center gap-2.5">
-        {showAvatarImage && user.image ? (
-          <Image
-            src={user.image}
-            alt={user.name || "User avatar"}
-            width={40}
-            height={40}
-            unoptimized
-            onError={() => setImgFailed(true)}
-            className="h-10 w-10 rounded-full border border-slate-300 object-cover"
-          />
-        ) : (
-          <div
-            aria-label={user.name || "User avatar"}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-800 text-sm font-bold text-white select-none"
-          >
-            {initials}
-          </div>
-        )}
+        <Link
+          href="/profile"
+          title="প্রোফাইল দেখুন"
+          className="shrink-0 rounded-full transition hover:opacity-85"
+        >
+          {showAvatarImage && user.image ? (
+            <Image
+              src={user.image}
+              alt={user.name || "User avatar"}
+              width={40}
+              height={40}
+              unoptimized
+              onError={() => setImgFailed(true)}
+              className="h-10 w-10 cursor-pointer rounded-full border border-slate-300 object-cover"
+            />
+          ) : (
+            <div
+              aria-label={user.name || "User avatar"}
+              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-slate-800 text-sm font-bold text-white select-none"
+            >
+              {initials}
+            </div>
+          )}
+        </Link>
 
         <h2 className="text-lg font-bold sm:text-2xl">
           {user.name || user.email}
