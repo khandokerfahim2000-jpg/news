@@ -25,6 +25,7 @@ if (!globalForMongo._mongoClientPromise) {
   globalForMongo._mongoClientPromise = client.connect().catch((err) => {
     console.error("MongoDB initial connect failed:", err);
     globalForMongo._mongoClientPromise = undefined;
+    globalForMongo._mongoClient = undefined;
     return null;
   });
 }
@@ -40,6 +41,12 @@ export const auth = betterAuth({
     "https://news-five-rho-41.vercel.app",
     "https://*.vercel.app",
   ],
+  account: {
+    accountLinking: {
+      enabled: true,
+      trustedProviders: ["google", "github"],
+    },
+  },
   socialProviders: {
     github: {
       clientId: process.env.GITHUB_CLIENT_ID as string,
